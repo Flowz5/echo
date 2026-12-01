@@ -47,7 +47,8 @@ def gorge_gate():
 
 def pips_web():
     """1-2 Pip's Web: a climb up hanging stone posts over thorns, wall jump to wall jump.
-    At the top, a cobweb across the passage and someone stuck in it (Pip, placeholder)."""
+    The way out is a 3-wide opening straight above post 3 (cols 16..18) into Crumbling Walk's
+    hole, nothing overhead (playtest: the old overhanging top ledge made the way up a pain)."""
     r = Room("pips_web", "Pip's Web", 22, 24, (40, -14))
     r.ground(0, 21, 23)                    # world row 9: level with Gorge Gate's far ledge
     r.fill(0, 0, 0, 18)                    # left wall above the way in
@@ -56,11 +57,11 @@ def pips_web():
     r.fill(21, 0, 21, 23)                  # right wall
     r.fill(9, 14, 9, 19)                   # post 1
     r.fill(13, 9, 13, 14)                  # post 2
-    r.fill(17, 4, 17, 9)                   # post 3
-    r.fill(13, 3, 20, 3)                   # top ledge (stand row 2), exit up through cols 14..20
-    r.fill(0, 0, 12, 0)                    # ceiling on the left
-    r.hang("cobweb", 19, 3, exact=True)
-    r.text(16, 1, "SOMEONE IS STUCK HERE...")
+    r.fill(17, 3, 17, 9)                   # post 3 (stand row 2)
+    r.fill(1, 0, 15, 0)                    # ceiling, opening at cols 16..18 straight above post 3:
+    r.fill(19, 0, 20, 0)                   #   from its face or its top, jump straight up
+    r.hang("cobweb", 8, 0, exact=True)
+    r.text(2, 2, "SOMEONE IS STUCK HERE...")
     r.deco("ruin_arch", 3, 23, "back")
     r.hang("rose_vine", 5, 0, exact=True)
     r.deco("statue", 18, 23, "back")
@@ -70,42 +71,45 @@ def pips_web():
 def crumbling_walk():
     """1-3 Crumbling Walk: the first crumble slabs, rising over a thorn floor to a floating ledge.
     Walls and the exit are out of reach without the slabs (no climbing round them): the floor ends
-    16 tiles from the right wall, the exit opens 20 tiles from the left wall, under a ceiling."""
+    16 tiles from the right wall, the exit ledge floats 10 tiles out. From the ledge, the way on
+    is straight up through a 3-wide opening right above it (cols 23..25)."""
     r = Room("crumbling_walk", "Crumbling Walk", 30, 14, (52, -28))
     r.ground(0, 29, 13)
-    r.clear(2, 13, 8, 13)                  # the hole Iris comes up through (from Pip's Web)
+    r.clear(4, 13, 6, 13)                  # the way up from Pip's Web, straight above its post 3
     r.put(10, 12, "S")
     r.fill(0, 0, 0, 12)                    # left wall
     r.fill(29, 0, 29, 12)                  # right wall
-    r.fill(1, 0, 21, 0)                    # ceiling, the exit opens above the ledge (cols 22..28)
+    r.fill(1, 0, 22, 0)                    # ceiling, opening at cols 23..25 straight above the exit
+    r.fill(26, 0, 28, 0)                   #   ledge and straight under Crumbling Stair's hole
     r.spikes(13, 28, 12)
     r.crumble(14, 16, 11)                  # stand row 10
-    r.crumble(19, 21, 9)                   # stand row 8
-    r.fill(22, 5, 26, 6)                   # exit ledge (stand row 4)
+    r.crumble(19, 21, 8)                   # stand row 7
+    r.fill(22, 4, 26, 5)                   # exit ledge (stand row 3): jump + double jump straight up
     r.deco("ruin_house_small", 20, 13, "back")
     r.deco("lantern_post_bent", 12, 13)
     rooms.append(r)
 
 def crumbling_stair():
-    """1-4 Crumbling Stair: crumble slabs zig-zagging up over thorns to an opening in the middle of
-    the ceiling; standing still is a fall. The walls are 9+ tiles from the safe platform and the
-    opening 13 tiles from either wall, so the slabs are the only way up."""
+    """1-4 Crumbling Stair: crumble slabs zig-zagging up over thorns; the last one sits right under
+    the opening in the middle of the ceiling (cols 13..15): jump straight up. Standing still is a
+    fall. The walls are 9+ tiles from the safe platform and the opening 13 tiles from either
+    wall, so the slabs are the only way up."""
     r = Room("crumbling_stair", "Crumbling Stair", 30, 24, (62, -52))
     r.ground(0, 29, 23)
-    r.clear(13, 23, 16, 23)                # the hole from Crumbling Walk's exit
+    r.clear(13, 23, 15, 23)                # the chimney from Crumbling Walk
     r.put(11, 22, "S")
     r.spikes(1, 8, 22)
     r.spikes(21, 28, 22)
     r.fill(0, 0, 0, 22)                    # left wall
     r.fill(29, 0, 29, 22)                  # right wall
-    r.fill(1, 0, 12, 0)                    # ceiling, opening at cols 13..16
-    r.fill(17, 0, 28, 0)
+    r.fill(1, 0, 12, 0)                    # ceiling, opening at cols 13..15 straight under the
+    r.fill(16, 0, 28, 0)                   #   Rose Garden's hole
     r.crumble(4, 5, 19)
     r.crumble(10, 11, 16)
     r.crumble(4, 5, 13)
     r.crumble(10, 11, 10)
     r.crumble(17, 18, 7)
-    r.crumble(22, 23, 4)
+    r.crumble(13, 15, 3)                   # last slab, right under the opening: jump straight up
     r.deco("pillar_tall", 18, 23, "back")
     r.hang("lantern_dead", 8, 0, exact=True)
     r.hang("banner", 20, 0, exact=True)
@@ -121,7 +125,7 @@ def rose_garden():
     (npm run solve:sweep)."""
     r = Room("rose_garden", "The Rose Garden", 40, 14, (55, -66))
     r.ground(0, 39, 13)
-    r.clear(20, 13, 23, 13)                # the hole from Crumbling Stair's opening
+    r.clear(20, 13, 22, 13)                # the chimney from Crumbling Stair
     r.put(25, 12, "S")                     # run-up cols 24..28
     r.fill(0, 0, 0, 12)                    # left wall
     r.spikes(29, 37, 12)
