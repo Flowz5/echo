@@ -87,8 +87,13 @@ export class GameScene implements Scene {
   private room: Room;
   private readonly fx = new Effects();
   private readonly player: Player;
+  /** where Iris comes back after a death: the last crystal / shrine touched (or chapter arrival),
+   * in whatever room and chapter it is, not the room she died in (playtest: falling back into a
+   * lower room and dying there must not lose the progress made above) */
   private respawnPoint: Point;
-  /** last crystal / shrine touched in each room: where Iris comes back when she returns there */
+  private respawnRoom: RoomDef;
+  private respawnWorld: World;
+  /** last crystal / shrine touched in each room (kept in saves) */
   private readonly lastCheckpoint = new Map<string, Point>();
   private camX = 0;
   private camY = 0;
@@ -135,6 +140,8 @@ export class GameScene implements Scene {
     this.current = this.world.startRoom;
     this.room = new Room(this.current.level, this.current.maxEchoes);
     this.respawnPoint = this.current.level.spawn;
+    this.respawnRoom = this.current;
+    this.respawnWorld = this.world;
     this.player = new Player(this.room, this.fx, (name) => ctx.sfx(name), (a) => this.progress.has(a));
     this.map = new MapScreen(ctx.draw);
     this.pauseMenu = new OptionList(
@@ -197,7 +204,7 @@ export class GameScene implements Scene {
       this.world = this.firstWorld;
       this.progress.reset(this.world.startAbilities, this.world.startEchoSlots);
       this.setRoom(this.world.startRoom);
-      this.respawnPoint = this.level.spawn;
+      this.setRespawn(this.level.spawn);
       this.restartRoom();
       return;
     }
@@ -212,7 +219,7 @@ export class GameScene implements Scene {
     const room = this.worlds.get(save.chapter)?.room(save.room) ?? null;
     this.world = room ? this.worlds.get(save.chapter)! : this.firstWorld;
     this.setRoom(room ?? this.world.startRoom);
-    this.respawnPoint = room ? save.point : this.level.spawn;
+    this.setRespawn(room ? save.point : this.level.spawn);
     this.restartRoom();
   }
 
@@ -222,9 +229,9 @@ export class GameScene implements Scene {
     for (const r of this.allRooms()) r.level.checkpoints.forEach((c, i) => c.active && lit.push(`${r.name}:${i}`));
     return {
       version: 2,
-      chapter: this.world.id,
-      room: this.current.name,
-      roomTitle: this.current.title,
+      chapter: this.respawnWorld.id,
+      room: this.respawnRoom.name,
+      roomTitle: this.respawnRoom.title,
       point: { ...this.respawnPoint },
       abilities: [...this.progress.abilities],
       echoSlots: this.progress.echoSlots,
@@ -239,10 +246,28 @@ export class GameScene implements Scene {
     };
   }
 
-  /** Back to the respawn point of the current room, room state reset. */
+  /** The current room becomes the respawn room, with this point. */
+  private setRespawn(point: Point): void {
+    this.respawnPoint = point;
+    this.respawnRoom = this.current;
+    this.respawnWorld = this.world;
+  }
+
+  /** Into the respawn room (which may be another room or chapter than the current one). */
+  private goToRespawnRoom(): void {
+    if (this.respawnRoom === this.current) return;
+    const worldChanged = this.respawnWorld !== this.world;
+    this.world = this.respawnWorld;
+    this.setRoom(this.respawnRoom);
+    this.clearDrift();
+    if (worldChanged) this.playChapterMusic();
+  }
+
+  /** Back to the respawn point (last crystal / shrine), room state reset. */
   private restartRoom(): void {
     this.setPaused(false);
     this.fx.clear();
+    this.goToRespawnRoom();
     this.resetRoom();
     this.player.respawnAt(this.respawnPoint);
     this.respawnTimer = 0;
@@ -388,8 +413,14 @@ export class GameScene implements Scene {
       this.respawnTimer -= dt;
       if (this.respawnTimer <= 0) {
         this.progress.dropPending(); // what wasn't secured at a checkpoint goes back
+        const otherRoom = this.respawnRoom !== this.current;
+        this.goToRespawnRoom();
         this.resetRoom();
         p.respawnAt(this.respawnPoint);
+        if (otherRoom) {
+          this.transition = null;
+          this.snapCamera();
+        }
         this.ctx.sfx("respawn");
         this.fx.burst(p.x + 4, p.y + 6, 14, { colors: [C.echo, C.echoLight, C.bone], speed: 50, life: 0.4 });
       }
@@ -423,9 +454,7 @@ export class GameScene implements Scene {
     this.fx.clear();
     this.setRoom(next);
 
-    // respawn: an active checkpoint in this room, else the spawn nearest to where Iris came in
-    // respawn: the last crystal touched in this room, else the spawn nearest to where Iris came in
-    this.respawnPoint = this.lastCheckpoint.get(next.name) ?? next.level.nearestSpawn({ x: p.x + 4, y: p.y + 12 });
+    // the respawn point stays at the last crystal / shrine touched, wherever it is
     this.focusY = p.y;
     return true;
   }
@@ -453,9 +482,10 @@ export class GameScene implements Scene {
       this.securePending();
       const point = { x: c.x, y: c.y };
       const before = this.lastCheckpoint.get(this.current.name);
-      this.respawnPoint = point;
+      const otherRoom = this.respawnRoom !== this.current;
+      this.setRespawn(point);
       this.lastCheckpoint.set(this.current.name, point);
-      const moved = !before || before.x !== point.x || before.y !== point.y;
+      const moved = otherRoom || !before || before.x !== point.x || before.y !== point.y;
       const lighting = !c.active;
       c.active = true;
       // auto-save (crystals and shrines alike), only when something changed
@@ -964,13 +994,13 @@ export class GameScene implements Scene {
 
   /**
    * Puts Iris at a point of a room, in its chapter (switching chapter and music if needed).
-   * `checkpoint`: the point is a shrine (fast travel) and becomes the room's checkpoint; an exit's
-   * arrival spawn is not, so the room keeps its last crystal / shrine.
+   * The point becomes the respawn point. `checkpoint`: it is a shrine (fast travel) and becomes
+   * the room's checkpoint; an exit's arrival spawn is not.
    */
   private arriveAt(world: World, room: RoomDef, point: Point, checkpoint = true): void {
     this.world = world;
     this.setRoom(room);
-    this.respawnPoint = point;
+    this.setRespawn(point);
     if (checkpoint) this.lastCheckpoint.set(room.name, point);
     this.restartRoom();
     this.playChapterMusic(); // same track: keeps playing
@@ -1244,7 +1274,7 @@ export class GameScene implements Scene {
     const hb = p.hitbox;
     draw.rect(hb.x - camX, hb.y - camY, hb.w, hb.h, C.gold, 0.5);
     for (const e of this.room.echoes) draw.rect(e.hitbox.x - camX, e.hitbox.y - camY, e.hitbox.w, e.hitbox.h, e.armed ? C.echo : C.slate, 0.5);
-    draw.rect(this.respawnPoint.x - 1 - camX, this.respawnPoint.y - 2 - camY, 3, 3, C.gold);
+    if (this.respawnRoom === this.current) draw.rect(this.respawnPoint.x - 1 - camX, this.respawnPoint.y - 2 - camY, 3, 3, C.gold);
     const lines = [
       `ROOM ${this.current.name.toUpperCase()}  STATE ${p.state.toUpperCase()}`,
       `VX ${Math.round(p.vx)} VY ${Math.round(p.vy)}`,

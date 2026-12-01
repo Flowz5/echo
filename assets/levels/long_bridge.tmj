@@ -10,7 +10,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 3,
- "nextobjectid": 6,
+ "nextobjectid": 7,
  "compressionlevel": -1,
  "properties": [
   {
@@ -709,6 +709,18 @@
     {
      "id": 2,
      "name": "",
+     "type": "checkpoint",
+     "point": true,
+     "x": 72.0,
+     "y": 240,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 3,
+     "name": "",
      "type": "flower",
      "point": true,
      "x": 456.0,
@@ -719,7 +731,7 @@
      "visible": true
     },
     {
-     "id": 3,
+     "id": 4,
      "name": "",
      "type": "text",
      "point": true,
@@ -738,7 +750,7 @@
      ]
     },
     {
-     "id": 4,
+     "id": 5,
      "name": "",
      "type": "deco",
      "point": true,
@@ -762,7 +774,7 @@
      ]
     },
     {
-     "id": 5,
+     "id": 6,
      "name": "",
      "type": "deco",
      "point": true,

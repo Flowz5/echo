@@ -10,7 +10,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 3,
- "nextobjectid": 13,
+ "nextobjectid": 15,
  "compressionlevel": -1,
  "properties": [
   {
@@ -837,6 +837,18 @@
     {
      "id": 2,
      "name": "",
+     "type": "checkpoint",
+     "point": true,
+     "x": 40.0,
+     "y": 128,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 3,
+     "name": "",
      "type": "spawn",
      "point": true,
      "x": 488.0,
@@ -847,7 +859,19 @@
      "visible": true
     },
     {
-     "id": 3,
+     "id": 4,
+     "name": "",
+     "type": "checkpoint",
+     "point": true,
+     "x": 504.0,
+     "y": 192,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 5,
      "name": "",
      "type": "moment",
      "point": true,
@@ -866,7 +890,7 @@
      ]
     },
     {
-     "id": 4,
+     "id": 6,
      "name": "",
      "type": "page",
      "point": true,
@@ -878,7 +902,7 @@
      "visible": true
     },
     {
-     "id": 5,
+     "id": 7,
      "name": "",
      "type": "lingering",
      "point": true,
@@ -897,7 +921,7 @@
      ]
     },
     {
-     "id": 6,
+     "id": 8,
      "name": "",
      "type": "deco",
      "point": true,
@@ -921,7 +945,7 @@
      ]
     },
     {
-     "id": 7,
+     "id": 9,
      "name": "",
      "type": "deco",
      "point": true,
@@ -945,7 +969,7 @@
      ]
     },
     {
-     "id": 8,
+     "id": 10,
      "name": "",
      "type": "deco",
      "point": true,
@@ -969,7 +993,7 @@
      ]
     },
     {
-     "id": 9,
+     "id": 11,
      "name": "",
      "type": "deco",
      "point": true,
@@ -993,7 +1017,7 @@
      ]
     },
     {
-     "id": 10,
+     "id": 12,
      "name": "",
      "type": "deco",
      "point": true,
@@ -1017,7 +1041,7 @@
      ]
     },
     {
-     "id": 11,
+     "id": 13,
      "name": "",
      "type": "deco",
      "point": true,
@@ -1041,7 +1065,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 14,
      "name": "",
      "type": "deco",
      "point": true,
