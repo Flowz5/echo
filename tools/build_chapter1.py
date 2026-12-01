@@ -30,6 +30,7 @@ def gorge_gate():
     r.ground(0, 8, 15)
     r.fill(0, 0, 0, 10)                    # cliff above the way back
     r.put(3, 14, "S")                      # spawn 0: arriving from The Overlook
+    r.put(4, 14, "C")                      # entrance crystal (respawn point)
     r.exit(0, 14, "chapter0", "overlook", spawn=1)
     r.spikes(9, 31, 14)                    # the gorge floor
     r.fill(16, 13, 16, 15)                 # stump 1 (stand row 12)
@@ -53,6 +54,7 @@ def pips_web():
     r.ground(0, 21, 23)                    # world row 9: level with Gorge Gate's far ledge
     r.fill(0, 0, 0, 18)                    # left wall above the way in
     r.put(2, 22, "S")
+    r.put(3, 22, "C")                      # entrance crystal (respawn point)
     r.spikes(6, 20, 22)
     r.fill(21, 0, 21, 23)                  # right wall
     r.fill(9, 14, 9, 19)                   # post 1
@@ -77,6 +79,7 @@ def crumbling_walk():
     r.ground(0, 29, 13)
     r.clear(4, 13, 6, 13)                  # the way up from Pip's Web, straight above its post 3
     r.put(10, 12, "S")
+    r.put(9, 12, "C")                      # entrance crystal (respawn point)
     r.fill(0, 0, 0, 12)                    # left wall
     r.fill(29, 0, 29, 12)                  # right wall
     r.fill(1, 0, 22, 0)                    # ceiling, opening at cols 23..25 straight above the exit
@@ -98,6 +101,7 @@ def crumbling_stair():
     r.ground(0, 29, 23)
     r.clear(13, 23, 15, 23)                # the chimney from Crumbling Walk
     r.put(11, 22, "S")
+    r.put(10, 22, "C")                      # entrance crystal (respawn point)
     r.spikes(1, 8, 22)
     r.spikes(21, 28, 22)
     r.fill(0, 0, 0, 22)                    # left wall
@@ -127,6 +131,7 @@ def rose_garden():
     r.ground(0, 39, 13)
     r.clear(20, 13, 22, 13)                # the chimney from Crumbling Stair
     r.put(25, 12, "S")                     # run-up cols 24..28
+    r.put(26, 12, "C")                      # entrance crystal (respawn point)
     r.fill(0, 0, 0, 12)                    # left wall
     r.spikes(29, 37, 12)
     r.flower(31, 10)                       # where a jump + dash to the right ends
@@ -146,6 +151,7 @@ def rose_trellis():
     r = Room("rose_trellis", "Rose Trellis", 28, 24, (95, -74))
     r.fill(0, 21, 4, 23)                   # entrance platform (level with the garden's floor)
     r.put(2, 20, "S")
+    r.put(1, 20, "C")                      # entrance crystal (respawn point)
     r.ground(5, 26, 23)
     r.spikes(5, 26, 22)
     r.fill(7, 21, 7, 22)                   # stepping stone
@@ -171,6 +177,7 @@ def updraft_square():
     r.ground(0, 39, 15)
     r.clear(9, 15, 12, 15)                 # the hole from Rose Trellis's opening
     r.put(6, 14, "S")
+    r.put(7, 14, "C")                      # entrance crystal (respawn point)
     r.fill(0, 0, 0, 14)                    # left wall
     r.fill(39, 0, 39, 14)                  # right wall
     r.spikes(17, 38, 14)
@@ -225,6 +232,7 @@ def lantern_market():
     r.ground(0, 39, 15)
     r.clear(15, 15, 19, 15)                # the hole from the gap in Quill's spire roof
     r.put(22, 14, "S")
+    r.put(23, 14, "C")                      # entrance crystal (respawn point)
     r.fill(0, 0, 0, 13)                    # left wall, with the low gap at row 14 (the secret)
     r.fill(39, 0, 39, 9)                   # right wall above the way on (rows 10..14)
     r.fill(4, 11, 9, 12)                   # stall A (roof: stand row 10)
@@ -254,6 +262,7 @@ def one_more_bug():
     r.fill(19, 0, 19, 10)                  # the gap into the market at row 11
     r.fill(1, 0, 18, 0)
     r.put(16, 11, "S")
+    r.put(15, 11, "C")                      # entrance crystal (respawn point)
     r.lingering(9, 11, "ONE MORE BUG BEFORE THE TWELFTH TOLL.")
     r.text(14, 8, "FLOWZ WAS HERE")
     r.obj("page", 4, 11)
@@ -269,6 +278,7 @@ def long_bridge():
     r = Room("long_bridge", "The Long Bridge", 40, 16, (123, -138))
     r.fill(0, 15, 9, 15)                   # the way in (level with the market's floor; Quill's spire below)
     r.put(3, 14, "S")
+    r.put(4, 14, "C")                      # entrance crystal (respawn point)
     r.fill(0, 0, 0, 9)                     # left wall above the way in (rows 10..14)
     for x0 in (10, 15, 20):
         r.crumble(x0, x0 + 2, 15)

@@ -10,7 +10,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 3,
- "nextobjectid": 4,
+ "nextobjectid": 5,
  "compressionlevel": -1,
  "properties": [
   {
@@ -477,6 +477,18 @@
     {
      "id": 1,
      "name": "",
+     "type": "checkpoint",
+     "point": true,
+     "x": 152.0,
+     "y": 208,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 2,
+     "name": "",
      "type": "spawn",
      "point": true,
      "x": 168.0,
@@ -487,7 +499,7 @@
      "visible": true
     },
     {
-     "id": 2,
+     "id": 3,
      "name": "",
      "type": "deco",
      "point": true,
@@ -511,7 +523,7 @@
      ]
     },
     {
-     "id": 3,
+     "id": 4,
      "name": "",
      "type": "deco",
      "point": true,

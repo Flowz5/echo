@@ -10,7 +10,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 3,
- "nextobjectid": 13,
+ "nextobjectid": 14,
  "compressionlevel": -1,
  "properties": [
   {
@@ -773,6 +773,18 @@
     {
      "id": 2,
      "name": "",
+     "type": "checkpoint",
+     "point": true,
+     "x": 72.0,
+     "y": 208,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 3,
+     "name": "",
      "type": "text",
      "point": true,
      "x": 136.0,
@@ -790,7 +802,7 @@
      ]
     },
     {
-     "id": 3,
+     "id": 4,
      "name": "",
      "type": "text",
      "point": true,
@@ -809,7 +821,7 @@
      ]
     },
     {
-     "id": 4,
+     "id": 5,
      "name": "",
      "type": "deco",
      "point": true,
@@ -833,7 +845,7 @@
      ]
     },
     {
-     "id": 5,
+     "id": 6,
      "name": "",
      "type": "deco",
      "point": true,
@@ -857,7 +869,7 @@
      ]
     },
     {
-     "id": 6,
+     "id": 7,
      "name": "",
      "type": "deco",
      "point": true,
@@ -881,7 +893,7 @@
      ]
     },
     {
-     "id": 7,
+     "id": 8,
      "name": "",
      "type": "deco",
      "point": true,
@@ -905,7 +917,7 @@
      ]
     },
     {
-     "id": 8,
+     "id": 9,
      "name": "",
      "type": "deco",
      "point": true,
@@ -929,7 +941,7 @@
      ]
     },
     {
-     "id": 9,
+     "id": 10,
      "name": "",
      "type": "deco",
      "point": true,
@@ -953,7 +965,7 @@
      ]
     },
     {
-     "id": 10,
+     "id": 11,
      "name": "",
      "type": "deco",
      "point": true,
@@ -977,7 +989,7 @@
      ]
     },
     {
-     "id": 11,
+     "id": 12,
      "name": "",
      "type": "deco",
      "point": true,
@@ -1001,7 +1013,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 13,
      "name": "",
      "type": "deco",
      "point": true,

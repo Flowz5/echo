@@ -10,7 +10,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 3,
- "nextobjectid": 20,
+ "nextobjectid": 23,
  "compressionlevel": -1,
  "properties": [
   {
@@ -785,7 +785,7 @@
     0,
     0,
     0,
-    1,
+    0,
     1,
     1,
     1,
@@ -1029,9 +1029,9 @@
     {
      "id": 2,
      "name": "",
-     "type": "spawn",
+     "type": "checkpoint",
      "point": true,
-     "x": 328.0,
+     "x": 72.0,
      "y": 208,
      "width": 0,
      "height": 0,
@@ -1043,7 +1043,7 @@
      "name": "",
      "type": "spawn",
      "point": true,
-     "x": 744.0,
+     "x": 328.0,
      "y": 208,
      "width": 0,
      "height": 0,
@@ -1052,6 +1052,42 @@
     },
     {
      "id": 4,
+     "name": "",
+     "type": "checkpoint",
+     "point": true,
+     "x": 376.0,
+     "y": 208,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 5,
+     "name": "",
+     "type": "spawn",
+     "point": true,
+     "x": 744.0,
+     "y": 208,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 6,
+     "name": "",
+     "type": "checkpoint",
+     "point": true,
+     "x": 760.0,
+     "y": 208,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 7,
      "name": "",
      "type": "text",
      "point": true,
@@ -1070,7 +1106,7 @@
      ]
     },
     {
-     "id": 5,
+     "id": 8,
      "name": "",
      "type": "text",
      "point": true,
@@ -1089,7 +1125,7 @@
      ]
     },
     {
-     "id": 6,
+     "id": 9,
      "name": "",
      "type": "page",
      "point": true,
@@ -1101,7 +1137,7 @@
      "visible": true
     },
     {
-     "id": 7,
+     "id": 10,
      "name": "",
      "type": "lingering",
      "point": true,
@@ -1120,7 +1156,7 @@
      ]
     },
     {
-     "id": 8,
+     "id": 11,
      "name": "",
      "type": "deco",
      "point": true,
@@ -1144,7 +1180,7 @@
      ]
     },
     {
-     "id": 9,
+     "id": 12,
      "name": "",
      "type": "deco",
      "point": true,
@@ -1168,7 +1204,7 @@
      ]
     },
     {
-     "id": 10,
+     "id": 13,
      "name": "",
      "type": "deco",
      "point": true,
@@ -1192,7 +1228,7 @@
      ]
     },
     {
-     "id": 11,
+     "id": 14,
      "name": "",
      "type": "deco",
      "point": true,
@@ -1221,7 +1257,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 15,
      "name": "",
      "type": "deco",
      "point": true,
@@ -1245,7 +1281,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 16,
      "name": "",
      "type": "deco",
      "point": true,
@@ -1274,7 +1310,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 17,
      "name": "",
      "type": "deco",
      "point": true,
@@ -1298,7 +1334,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 18,
      "name": "",
      "type": "deco",
      "point": true,
@@ -1327,7 +1363,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 19,
      "name": "",
      "type": "deco",
      "point": true,
@@ -1351,7 +1387,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 20,
      "name": "",
      "type": "deco",
      "point": true,
@@ -1375,7 +1411,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 21,
      "name": "",
      "type": "deco",
      "point": true,
@@ -1399,7 +1435,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 22,
      "name": "",
      "type": "deco",
      "point": true,

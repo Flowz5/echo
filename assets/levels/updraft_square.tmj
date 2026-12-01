@@ -10,7 +10,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 3,
- "nextobjectid": 8,
+ "nextobjectid": 9,
  "compressionlevel": -1,
  "properties": [
   {
@@ -709,6 +709,18 @@
     {
      "id": 2,
      "name": "",
+     "type": "checkpoint",
+     "point": true,
+     "x": 120.0,
+     "y": 240,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 3,
+     "name": "",
      "type": "vent",
      "x": 352,
      "y": 48,
@@ -718,7 +730,7 @@
      "visible": true
     },
     {
-     "id": 3,
+     "id": 4,
      "name": "",
      "type": "deco",
      "point": true,
@@ -742,7 +754,7 @@
      ]
     },
     {
-     "id": 4,
+     "id": 5,
      "name": "",
      "type": "deco",
      "point": true,
@@ -766,7 +778,7 @@
      ]
     },
     {
-     "id": 5,
+     "id": 6,
      "name": "",
      "type": "deco",
      "point": true,
@@ -790,7 +802,7 @@
      ]
     },
     {
-     "id": 6,
+     "id": 7,
      "name": "",
      "type": "deco",
      "point": true,
@@ -814,7 +826,7 @@
      ]
     },
     {
-     "id": 7,
+     "id": 8,
      "name": "",
      "type": "deco",
      "point": true,

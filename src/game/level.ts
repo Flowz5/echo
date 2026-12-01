@@ -175,11 +175,6 @@ export class Level {
     return this.spawns[0];
   }
 
-  /** The spawn closest to a position (used when entering a room). */
-  nearestSpawn(p: Point): Point {
-    return this.spawns.reduce((best, s) => (Math.hypot(s.x - p.x, s.y - p.y) < Math.hypot(best.x - p.x, best.y - p.y) ? s : best));
-  }
-
   /** Touch zone of a checkpoint crystal. */
   static checkpointRect(c: Checkpoint): Rect {
     return c.kind === "shrine" ? { x: c.x - 8, y: c.y - 28, w: 16, h: 28 } : { x: c.x - 5, y: c.y - 14, w: 10, h: 14 };
