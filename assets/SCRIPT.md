@@ -219,9 +219,9 @@ Translucent villagers frozen mid-action throughout the valley (a baker holding a
 | Spikes ✅ | danger | Instant death (bottom 9 px only) | 0 |
 | The void ✅ | — | Death after the 0.5 s falling window | 0 |
 | One-way platform ✅ | neutral | Solid from above, drop through with down + jump | 0 |
-| Crumble stone | neutral | Shakes for 0.4 s when stood on, falls, reforms after 2 s | 1 |
-| Dash flower | rose | Refills the dash mid-air, regrows after 2.5 s | 1 |
-| Wind vent | neutral | Pushes Iris up while she's above it | 1 |
+| Crumble stone ✅ | neutral | A horizontal run breaks as one slab: shakes 0.4 s when stood on (or wall-slid against, or stood on by an echo), falls, reforms after 2 s once nothing is in the way. Rewind brings fallen stones back, except where an echo now stands | 1 |
+| Dash flower ✅ | rose | Refills the dash (not the double jump) when touched with the dash spent, regrows after 2.5 s. Rewind regrows it | 1 |
+| Wind vent ✅ | neutral | Pushes Iris up while she's in its air column (up to 200 px/s); dashing ignores it | 1 |
 | Pressure plate ✅ sprite | amber | Held down while something stands on it | 2 |
 | Lever | amber | Toggles on hit (stays) | 2 |
 | Door ✅ sprite | amber | Opens while its plate or lever is active | 2 |
@@ -332,7 +332,7 @@ Side quests are given by NPCs, tracked in **PAUSE → JOURNAL** and marked on th
 
 Each return trip is short (fast travel), and the old areas *change* slightly when you come back: more NPC lines, new Lingering thoughts and new Lumi's Moment angles.
 
-### 4.12 Time fractures (zone variations)
+### 4.12 Time fractures (zone variations) (Drift ✅: zone tint, shimmering outline, slow motes, music low-passed)
 The crack in Aurel did not break time evenly. In some places it **bent** instead of stopping: these are **time fractures**, bounded zones where the rules of movement change. They are the valley's "weather" and give each chapter its own flavour.
 
 **Rules**
@@ -344,7 +344,7 @@ The crack in Aurel did not break time evenly. In some places it **bent** instead
 
 | Fracture | Effect | Look & sound | Main chapter | Puzzle idea |
 |---|---|---|---|---|
-| **Drift** (low gravity) | Gravity ×0.45, max fall ×0.6, jumps ~2× higher, longer airtime | Slow-falling dust motes, bluish tint, music low-passed and reverb up | 1 Starfall Ruins | Long floating jumps over the gorge, dash in the air to steer, echoes left mid-float become high platforms |
+| **Drift** (low gravity) ✅ | Gravity ×0.45, max fall ×0.6, jumps ~2× higher, longer airtime | Slow-falling dust motes, bluish tint, music low-passed and reverb up | 1 Starfall Ruins | Long floating jumps over the gorge, dash in the air to steer, echoes left mid-float become high platforms |
 | **Weight** (heavy gravity) | Gravity ×1.6, jump ~60 %, but dash ×1.3 | Dust falls fast, darker tint, deeper bass | 2 Mirror Caves | Jumps can't reach, so dashes and echo steps must |
 | **Haste** (fast time) | Everything in the zone (Iris, platforms, hazards) runs at 1.4× speed | Particles streak, music pitched up a semitone | 3 Clockwork Spire | Timed gates that are impossible outside the zone, possible inside |
 | **Linger** (slow time) | Everything runs at 0.6× speed, *except* Iris's dash | Particles crawl, music slows and stretches | 3 Clockwork Spire | Slip between slowed pendulums and crushers |
@@ -407,7 +407,8 @@ Every required exit and collectible was checked with a reachability solver using
 **Ending beat:** as Iris lifts the shard, a violet fog seeps from the cliffs above. A tall silhouette watches her from the ridge (the Stillwarden, first sighting), then disappears.
 
 ### Chapter 1: Starfall Ruins
-> Implementation status: placeholder rooms only (Gorge Gate, Ruins Shrine, tools/build_chapter1.py) and a placeholder *Broken Bridges* loop, so the chapter system can be played; the rooms below are the design to build.
+> Implementation status: **part 1 built** (tools/build_chapter1.py; design in docs/superpowers/specs/2026-11-21-ch1-level-design.md): Gorge Gate, Pip's Web (Pip placeholder), Crumbling Walk, Crumbling Stair, The Rose Garden, Rose Trellis, Updraft Square, Quill's Perch (Quill, chapter 1 map), The Lantern Market (Lumi's Moment 2, secret One More Bug with part 1's Lost Page), The Long Bridge (sealed alcove for the hanging switch), Ruins Shrine (both roads sealed until part 2). Solver: tools/solver/chapter1.cases.json + chapter1.gates.cases.json. Parts 2 (High Road / Low Road) and 3 (the gorge climb with Drift, Shard of Light) to come. The table below is the original outline.
+> Art (tools/ruins_art.py, gen_sprites.py): cut-stone ground with patchy moss (`tiles_ruins`), the ruined town across the gorge as the far layer (`backgrounds/ruins.png`), decor `ruin_house`, `ruin_house_small`, `ruin_arch`, `pillar_tall`, `column_fallen`, `bell_fallen` (verdigris, never amber), `rubble_s/m/l`, `rose_bush`, `rose_vine` (hangs), `lantern_dead` (hangs), `lantern_post_bent`, `balustrade`, `banner` (hangs), `statue`, `starbloom`, `moss0-2`; procedural dressing switches to moss, starblooms, roses and rubble (chapters.ts `look: "ruins"`).
 
 **Music:** *Broken Bridges* · **Teaches:** dash, crumble stone, dash flowers, wind vents · **Shard:** Shard of Light (Pip's lantern, unlocks dark rooms)
 
@@ -624,6 +625,18 @@ At the end, Corin falls to his knees beside the Bell. He doesn't fight anymore.
 **QUILL** (back): …Of course it will. Probably. Maps don't care either way. That's what I like about them.
 **QUILL** (map): Here. Everything I've drawn so far. If you find any loose pages lying about, bring them. Paper is precious.
 **SYSTEM:** MAP UPDATED.
+
+**Chapter 1, Quill's Perch (1-8)** ✅
+**QUILL:** You climbed up here? Without a rope? I used four ropes. And a ladder. And a small prayer.
+**QUILL:** The Tollers built their whole town on bridges. Half of them are still here. The other half are… down.
+**QUILL:** Past the shrine the road splits. One goes over the roofs, one goes under the bridges.
+> HOW DO YOU MAP WHAT FELL?
+> SHOW ME THE MAP
+
+**QUILL** (fell): Dotted lines. A dotted line means "it was here, once". My maps are getting very dotted.
+**QUILL** (both): There. Both roads, and where they meet again. Mind the gaps. I drew them bigger than they are. On purpose.
+**SYSTEM:** MAP UPDATED.
+**QUILL** (repeat): If the wind picks you up, don't fight it. Dash out at the top. That's what the birds do. I assume.
 
 **Chapter 3, the Archive**
 **QUILL:** These journals… they're Corin Vael's. The Head Toller.
