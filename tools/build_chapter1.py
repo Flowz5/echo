@@ -113,15 +113,19 @@ def crumbling_stair():
     rooms.append(r)
 
 def rose_garden():
-    """1-5 The Rose Garden: a thorn gap too wide for jump + double jump + dash (13 tiles); a dash
-    flower in the middle gives the dash back: dash, flower, dash."""
+    """1-5 The Rose Garden: teaches the dash flower. A 9-tile thorn gap with a flower where a jump +
+    dash to the right ends: jump, dash, flower, dash (double jump to spare). Respawn on the right
+    of the hole with a 4-tile run-up (playtest: the old 1-tile run-up and 13-tile gap were far too
+    hard). Not a strict gate (an optimal jump + double jump + dash clears 9 tiles); checked with a
+    timing sweep instead: ~20% of sloppy natural timings get across with the flower, 0% without
+    (npm run solve:sweep)."""
     r = Room("rose_garden", "The Rose Garden", 40, 14, (55, -66))
     r.ground(0, 39, 13)
     r.clear(20, 13, 23, 13)                # the hole from Crumbling Stair's opening
-    r.put(17, 12, "S")
+    r.put(25, 12, "S")                     # run-up cols 24..28
     r.fill(0, 0, 0, 12)                    # left wall
-    r.spikes(25, 37, 12)
-    r.flower(31, 10)
+    r.spikes(29, 37, 12)
+    r.flower(31, 10)                       # where a jump + dash to the right ends
     r.fill(39, 0, 39, 7)                   # right wall above the way on (rows 8..12 open)
     r.deco("rose_bush", 5, 13)
     r.deco("rose_bush", 12, 13)
